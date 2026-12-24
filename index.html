@@ -7,10 +7,15 @@
   #fotos { display: flex; flex-wrap: wrap; gap: 12px; }
   iframe { flex: 1 1 400px; height: 80vh; border: 0; }
 </style>
-<h2>Fotos del poste</h2>
+<h2 id="titulo">Fotos del poste</h2>
 <div id="fotos"></div>
 <script>
   const p = new URLSearchParams(location.search);
+  const nombre = p.get("n");
+  if (nombre) {
+    document.title = "Poste " + nombre;
+    document.getElementById("titulo").textContent = "Poste " + nombre;
+  }
   ["f1", "f2"].forEach(k => {
     const id = p.get(k);
     if (!id) return;
