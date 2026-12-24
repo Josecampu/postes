@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotos del poste</title>
+<h2>Fotos del poste</h2>
+<div id="fotos"></div>
+<script>
+  const p = new URLSearchParams(location.search);
+  ["f1", "f2"].forEach((k, i) => {
+    const id = p.get(k);
+    if (!id) return;
+    const a = document.createElement("a");
+    a.href = "https://drive.google.com/file/d/" + encodeURIComponent(id) + "/view";
+    a.textContent = "Ver foto " + (i + 1);
+    a.style.cssText = "display:block;font-size:22px;margin:16px 0";
+    document.getElementById("fotos").appendChild(a);
+  });
+</script>
