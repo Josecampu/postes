@@ -5,7 +5,8 @@
 <style>
   body { font-family: sans-serif; margin: 12px; }
   #fotos { display: flex; flex-wrap: wrap; gap: 12px; }
-  iframe { flex: 1 1 400px; height: 80vh; border: 0; }
+  .foto { flex: 1 1 400px; }
+  iframe { width: 100%; height: 75vh; border: 0; }
 </style>
 <h2 id="titulo">Fotos del poste</h2>
 <div id="fotos"></div>
@@ -16,11 +17,17 @@
     document.title = "Poste " + nombre;
     document.getElementById("titulo").textContent = "Poste " + nombre;
   }
-  ["f1", "f2"].forEach(k => {
+  const titulos = { f1: "Vista panorámica", f2: "Vista cerca" };
+  for (const k in titulos) {
     const id = p.get(k);
-    if (!id) return;
+    if (!id) continue;
+    const caja = document.createElement("div");
+    caja.className = "foto";
+    const h = document.createElement("h3");
+    h.textContent = titulos[k];
     const f = document.createElement("iframe");
     f.src = "https://drive.google.com/file/d/" + encodeURIComponent(id) + "/preview";
-    document.getElementById("fotos").appendChild(f);
-  });
+    caja.append(h, f);
+    document.getElementById("fotos").appendChild(caja);
+  }
 </script>
