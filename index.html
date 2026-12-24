@@ -2,17 +2,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fotos del poste</title>
+<style>
+  body { font-family: sans-serif; margin: 12px; }
+  #fotos { display: flex; flex-wrap: wrap; gap: 12px; }
+  iframe { flex: 1 1 400px; height: 80vh; border: 0; }
+</style>
 <h2>Fotos del poste</h2>
 <div id="fotos"></div>
 <script>
   const p = new URLSearchParams(location.search);
-  ["f1", "f2"].forEach((k, i) => {
+  ["f1", "f2"].forEach(k => {
     const id = p.get(k);
     if (!id) return;
-    const a = document.createElement("a");
-    a.href = "https://drive.google.com/file/d/" + encodeURIComponent(id) + "/view";
-    a.textContent = "Ver foto " + (i + 1);
-    a.style.cssText = "display:block;font-size:22px;margin:16px 0";
-    document.getElementById("fotos").appendChild(a);
+    const f = document.createElement("iframe");
+    f.src = "https://drive.google.com/file/d/" + encodeURIComponent(id) + "/preview";
+    document.getElementById("fotos").appendChild(f);
   });
 </script>
